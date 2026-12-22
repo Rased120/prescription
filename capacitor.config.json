@@ -1,1 +1,10 @@
 
+{
+  "appId": "com.ictlab.prescriptionbd",
+  "appName": "Prescription BD",
+  "webDir": "www",
+  "server": {
+    "url": "https://prescription-bd.netlify.app/",
+    "cleartext": false
+  }
+}
