@@ -1,4 +1,3 @@
-
 name: Build APK from Link
 
 on:
@@ -34,6 +33,29 @@ jobs:
       - name: Sync config
         run: npx cap sync android
 
+      - name: Apply custom app icon
+        run: |
+          set -e
+          ICON_SRC="Prescription_icon_256.png"
+          if [ ! -f "$ICON_SRC" ]; then
+            echo "Error: $ICON_SRC not found in repository root"
+            exit 1
+          fi
+          mkdir -p android/app/src/main/res/drawable
+          cp "$ICON_SRC" android/app/src/main/res/drawable/prescription_icon_256.png
+
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          python3 - << 'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          text = p.read_text(encoding="utf-8")
+          if "android:icon=" not in text:
+              text = text.replace("<application", '<application android:icon="@drawable/prescription_icon_256"', 1)
+          if "android:roundIcon=" not in text:
+              text = text.replace("<application", '<application android:roundIcon="@drawable/prescription_icon_256"', 1)
+          p.write_text(text, encoding="utf-8")
+          PY
+
       - name: Ensure Internet permission
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
@@ -49,3 +71,4 @@ jobs:
         with:
           name: Prescription-Link-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
