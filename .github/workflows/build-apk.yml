@@ -36,7 +36,7 @@ jobs:
       - name: Apply custom app icon
         run: |
           set -e
-          ICON_SRC="Prescription_icon_256.png"
+          ICON_SRC="prescription_icon_256.png"
           if [ ! -f "$ICON_SRC" ]; then
             echo "Error: $ICON_SRC not found in repository root"
             exit 1
@@ -71,4 +71,3 @@ jobs:
         with:
           name: Prescription-Link-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
